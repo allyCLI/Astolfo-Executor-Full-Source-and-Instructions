@@ -948,7 +948,7 @@ void module::core::graphics::ui::c_ui::draw()
         const ImVec2 origin = GetWindowPos();
         const ImVec2 size = GetWindowSize();
 
-        // в”Ђв”Ђ Top Bar (38px) в”Ђв”Ђ
+        // ── Top Bar (38px) ──
         {
             const float btn_sz = 26.0f * scale;
             const float btn_y = origin.y + (topbar_h - btn_sz) * 0.5f;
@@ -1027,7 +1027,7 @@ void module::core::graphics::ui::c_ui::draw()
         const bool show_sidebar = (active_view == 0);
         const float main_w = show_sidebar ? ImMax(200.0f * scale, size.x - sidebar_w) : size.x;
 
-        // в”Ђв”Ђ Main Left Pane в”Ђв”Ђ
+        // ── Main Left Pane ──
         SetCursorScreenPos(ImVec2(origin.x, body_y));
         BeginChild("##main_pane", ImVec2(main_w, body_h), false, ImGuiWindowFlags_NoScrollbar);
         {
@@ -1126,7 +1126,7 @@ void module::core::graphics::ui::c_ui::draw()
                 const float act_sz = 28.0f * scale;
                 const float act_y = bbar_y + (bottombar_h - act_sz) * 0.5f;
 
-                // Right action buttons: [в–¶ Execute] [Trash] [Clipboard] [Open] [Save]
+                // Right action buttons: [▶ Execute] [Trash] [Clipboard] [Open] [Save]
                 const float gap = 5.0f * scale;
                 const float exec_w =
                     11.0f * scale + 10.5f * scale + 6.0f * scale + CalcTextSize("Execute").x + 11.0f * scale;
@@ -1285,7 +1285,7 @@ void module::core::graphics::ui::c_ui::draw()
             // Vertical hairline divider between main pane and right explorer
             dl->AddLine(ImVec2(origin.x + main_w, body_y), ImVec2(origin.x + main_w, origin.y + size.y), kBorder, 1.0f);
 
-            // в”Ђв”Ђ Right Explorer Sidebar (flat script list, no section headers) в”Ђв”Ђ
+            // ── Right Explorer Sidebar (flat script list, no section headers) ──
             SetCursorScreenPos(ImVec2(origin.x + main_w + 1.0f, body_y));
             BeginChild("##explorer", ImVec2(sidebar_w - 1.0f, body_h), false, ImGuiWindowFlags_NoScrollbar);
             {

@@ -183,7 +183,7 @@ def summary_script(checks: list[tuple[int, str, str]], elapsed: float) -> bytes:
         f"😎 Passed the test with {percent}%\u200c success rate ({passes} \u200cout \u200cof \u200c{total})",
         f"❌ Total tests failed: \u200c{fails}",
         "😏 This test was made by senS",
-        "🍉 corporate sponsorship лол 😂😂",
+        "🍉 corporate sponsorship lol 😂😂",
         f"Finished the test in {elapsed:.2f} seconds",
         "SUNCIO-DONE",
     ]

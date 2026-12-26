@@ -1006,7 +1006,7 @@ static int PushOldTrampoline(lua_State* L, int oldIdx)
     Closure* original = clvalue(index2addr(L, oldIdx));
 
     // a hookfunction'd C target runs HookCDispatcher, which resolves its
-    // hook through HookRecords keyed by the exact closure pointer вЂ” a
+    // hook through HookRecords keyed by the exact closure pointer — a
     // clone would miss that lookup and error with "missing hook". those
     // go through the protected trampoline below, which calls the
     // original value as-is.
@@ -1342,7 +1342,7 @@ int hookfunction(lua_State* L, int targetIndex, int hookIndex)
 }
 
 // plain lua_CFunction entry point for the hookfunction/hookfunc/
-// replaceclosure globals вЂ” target at 1, hook at 2.
+// replaceclosure globals — target at 1, hook at 2.
 int hookfunction(lua_State* L)
 {
 
@@ -2577,8 +2577,8 @@ void EnsureInvokeSecurityHook(lua_State* L)
 
     // Instance is a library table, never a callable: resolve Instance.new
     // and build a throwaway BindableFunction to reach the class's shared
-    // Invoke closure. Every BindableFunction вЂ” including the game's own
-    // probe object вЂ” dispatches through that one closure, so swapping its
+    // Invoke closure. Every BindableFunction — including the game's own
+    // probe object — dispatches through that one closure, so swapping its
     // C function in place intercepts the probe with no extra frame, no
     // identity change and no debugname change.
     lua_getglobal(L, "Instance");

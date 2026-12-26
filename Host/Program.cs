@@ -817,7 +817,7 @@ internal sealed class MainForm : Form
                 continue;
 
             string lowered = text.ToLowerInvariant();
-            bool ok = !lowered.Contains("error") && !lowered.Contains("failed") && !lowered.Contains("вњ—");
+            bool ok = !lowered.Contains("error") && !lowered.Contains("failed") && !lowered.Contains("✗");
             await PostAsync(new { cmd = command, text, ok });
         }
 
@@ -1448,7 +1448,7 @@ internal sealed class MainForm : Form
             if (text.Length == 0)
                 continue;
             string lowered = text.ToLowerInvariant();
-            bool ok = !lowered.Contains("error") && !lowered.Contains("failed") && !lowered.Contains("вњ—");
+            bool ok = !lowered.Contains("error") && !lowered.Contains("failed") && !lowered.Contains("✗");
             await PostAsync(new { cmd = "testLog", text, ok });
         }
 

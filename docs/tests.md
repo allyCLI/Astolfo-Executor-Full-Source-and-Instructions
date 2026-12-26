@@ -1,23 +1,23 @@
-# Тесты UNC и sUNC
+# UNC and sUNC tests
 
-## Текущий результат
+## Current result
 
 - UNC: 99.
 - sUNC: 83 passed, 3 failed.
 
-Три падения sUNC вызваны проблемами с байткодом на стороне самих разработчиков sUNC; для Astolfo это не регрессия.
+The three sUNC failures are caused by bytecode issues on the sUNC developers' side; they are not a regression in Astolfo.
 
-## Раннеры
+## Runners
 
-- `Host/ui/tests/unc.lua` — UNC-раннер. Скачивает набор тестов, ждёт загрузки игры, пишет `unc-console.txt`, `unc-report.json`, `unc-result.txt`, `unc-done.txt` в `Workspace`.
-- `Host/ui/tests/sunc.lua` — официальный sUNC-раннер. Пишет `sunc-console.txt`, `sunc-result.txt`, `sunc-fails.txt`, `sunc-done.txt`.
+- `Host/ui/tests/unc.lua`: UNC runner. Downloads the test suite, waits for the game to load, and writes `unc-console.txt`, `unc-report.json`, `unc-result.txt`, `unc-done.txt` to `Workspace`.
+- `Host/ui/tests/sunc.lua`: official sUNC runner. Writes `sunc-console.txt`, `sunc-result.txt`, `sunc-fails.txt`, `sunc-done.txt`.
 
-## Как запустить
+## How to run
 
-1. Запустите Roblox и зайдите на официальный тестовый плейс sUNC `90441122676618` (в другом месте sUNC-раннер выведет предупреждение).
-2. Дождитесь полной загрузки игры: раннеры ждут `game:IsLoaded()` и делают паузу 1.5 с.
-3. Запустите Astolfo Host, выберите клиент и выполните инжект.
-4. Откройте `Host/ui/tests/sunc.lua` (или `unc.lua`) в редакторе и нажмите Execute.
-5. Итог смотрите в `Workspace\sunc-result.txt` и `Workspace\sunc-fails.txt` (или `Workspace\unc-result.txt`).
+1. Start Roblox and join the official sUNC test place `90441122676618` (the sUNC runner prints a warning in any other place).
+2. Wait for the game to finish loading: the runners wait for `game:IsLoaded()` and pause for 1.5 seconds.
+3. Start Astolfo Host, select the client and inject.
+4. Open `Host/ui/tests/sunc.lua` (or `unc.lua`) in the editor and click Execute.
+5. Read the summary in `Workspace\sunc-result.txt` and `Workspace\sunc-fails.txt` (or `Workspace\unc-result.txt`).
 
-В `tests/` лежат дополнительные скрипты: `luarmor_compatibility_test.lua`, `send_flags.lua`, `debunc.lua`, `sunc.lua`.
+Additional scripts are in `tests/`: `luarmor_compatibility_test.lua`, `send_flags.lua`, `debunc.lua`, `sunc.lua`.

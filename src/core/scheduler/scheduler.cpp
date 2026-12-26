@@ -1532,7 +1532,7 @@ static bool InitializeGame()
         {
             Shared::JobStepLocked = true;
             snprintf(Message, sizeof(Message),
-                     "Initialization exception 0x%08lX during %s (%d/%d) вЂ” locking step hook to stop retries",
+                     "Initialization exception 0x%08lX during %s (%d/%d) — locking step hook to stop retries",
                      GetExceptionCode(), InitializationPhase, g_InitExceptionCount, kMaxInitExceptions);
         }
         else

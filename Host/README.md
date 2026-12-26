@@ -1,62 +1,62 @@
 ﻿# Astolfo Host
 
-`Astolfo.Core.exe` — оболочка на C# (.NET 8, WinForms + WebView2). Её запускает лаунчер `Astolfo.exe` или сборка из `Host\bin\Release\net8.0-windows`. Интерфейс лежит в `Host/ui` и встраивается в exe при сборке.
+`Astolfo.Core.exe` is the C# desktop shell (.NET 8, WinForms + WebView2). It is launched by `Astolfo.exe` or directly from `Host\bin\Release\net8.0-windows`. The UI lives in `Host/ui` and is embedded into the exe at build time.
 
-## Сборка
+## Build
 
 ```powershell
 dotnet build .\Astolfo.Host.csproj -c Release
 ```
 
-`Astolfo.Host.csproj` копирует в выходную папку `puhh.dll`, `ManualMapper.exe` и `..\build\bin\x64\Release\Astolfo Module.dll`, если они есть. Модуль и маппер собираются из `src` и `ManualMapper` (см. `../docs/build.md`). `puhh.dll` — готовый компонент режима Hyperion Emulator.
+`Astolfo.Host.csproj` copies `puhh.dll`, `ManualMapper.exe` and `..\build\bin\x64\Release\Astolfo Module.dll` to the output folder when present. The module and mapper are built from `src` and `ManualMapper` (see `../docs/build.md`). `puhh.dll` is a prebuilt component of Hyperion Emulator.
 
-## Режимы
+## Modes
 
-- **Hyperion Emulator** (по умолчанию): находит установленный клиент `0.751.0.7511602` (`version-c1f9d027352b4852`) в `%LOCALAPPDATA%\{Bloxstrap,Fishstrap,Roblox}\Versions`, собирает теневую папку с hardlink'ами, кладёт туда `puhh.dll` как `RobloxPlayerBeta.dll`, модуль и `emu.ini`, запускает клиент. Файлы установленного Roblox не меняются.
-- **Solara**: инжектит `Astolfo Module.dll` в уже запущенный `RobloxPlayerBeta.exe` через `ManualMapper.exe` без патчей Hyperion. Поддерживается только `0.751.0.7511605` (`version-52ce6b53b208434f`): хост сверяет SHA-256 `RobloxPlayerBeta.dll` и отказывается работать с другими сборками.
-- **Hyperion Patcher**: отключён.
+- **Hyperion Emulator** (default): locates the installed `0.751.0.7511602` (`version-c1f9d027352b4852`) client in `%LOCALAPPDATA%\{Bloxstrap,Fishstrap,Roblox}\Versions`, builds a shadow folder with hardlinks, places `puhh.dll` there as `RobloxPlayerBeta.dll` along with the module and `emu.ini`, and starts the client. Files of the installed Roblox are not modified.
+- **Solara**: injects `Astolfo Module.dll` into a running `RobloxPlayerBeta.exe` through `ManualMapper.exe`, without Hyperion patches. Only `0.751.0.7511605` (`version-52ce6b53b208434f`) is supported: the host verifies the SHA-256 of `RobloxPlayerBeta.dll` and refuses other builds.
+- **Hyperion Patcher**: disabled.
 
-Auto-attach по умолчанию выключен и работает только в режиме Solara. Маппинг идёт только через x64 `ManualMapper.exe` рядом с хостом. Манифест требует права администратора (`requireAdministrator`).
+Auto-attach is off by default and works in Solara mode only. Mapping is performed only by the x64 `ManualMapper.exe` next to the host. The manifest requests administrator rights (`requireAdministrator`).
 
 ## Bridge
 
-Модуль поднимает loopback HTTP/1.1 JSON bridge. Хост общается с ним напрямую, интерфейс WebView2 — отдельно.
+The module exposes a loopback HTTP/1.1 JSON bridge. The host talks to it directly; WebView2 UI messaging is separate.
 
-- Адрес: `127.0.0.1`
-- Порт: `6969`, для дополнительного клиента — эфемерный
-- Токен: `%LOCALAPPDATA%\Astolfo\instances\<pid>.token`, формат `"<port> <token>"`, токен 32 hex-символа. `%LOCALAPPDATA%\Astolfo\port.token` дублирует токен клиента на порту `6969`.
-- Заголовки: `User-Agent: AstolfoUI/1.0`, `GUID: <token>`, `Content-Type: application/json; charset=utf-8`
-- Ответы: JSON, `Connection: close`; ошибки: `401` неверный токен, `404` неизвестный маршрут, `405` неверный метод, `400` битый запрос, `413` слишком большой запрос.
-- Лимиты: 16 KiB заголовки, 32 MiB тело JSON, 8 MiB скрипт после декодирования.
+- Host: `127.0.0.1`
+- Port: `6969`, or an ephemeral port for an additional client
+- Token: `%LOCALAPPDATA%\Astolfo\instances\<pid>.token` contains `"<port> <token>"`, token is 32 hex characters. `%LOCALAPPDATA%\Astolfo\port.token` mirrors the token of the client bound to port `6969`.
+- Headers: `User-Agent: AstolfoUI/1.0`, `GUID: <token>`, `Content-Type: application/json; charset=utf-8`
+- Responses: JSON with `Connection: close`; errors: `401` bad token, `404` unknown route, `405` wrong method, `400` malformed request, `413` request too large.
+- Limits: 16 KiB request headers, 32 MiB JSON body, 8 MiB decoded script.
 
-Маршруты:
+Routes:
 
 - `GET`/`POST /state`: `ok`, `state` (`loading`, `ready`, `parked`), `initialized`, `suspended`, `pid`, `port`, `version`, `multi_client`.
-- `POST /request`: `{"request":"pause"}` паркует исполнитель, `{"request":"resume"}` или `{"request":"Attach"}` возвращает его в работу. В ответе `was_suspended` — состояние до запроса.
-- `POST /client_manager`: `{"request":"scan_clients"}` возвращает карту pid → `username`, `thumb`, `status`, `initialized`, `suspended`, `ready`; `{"request":"enable_mc","value":true|false}` переключает `multi_client`.
-- `POST /execute_script`: `{"script":"...","client_id":"<pid>"}` ставит Lua-скрипт в очередь. Если модуль запаркован, возвращает `ok:false, suspended:true`; если Roblox ещё грузится — `initialized:false`.
+- `POST /request`: `{"request":"pause"}` parks the executor, `{"request":"resume"}` or `{"request":"Attach"}` re-arms it. The response includes `was_suspended` (state before the request).
+- `POST /client_manager`: `{"request":"scan_clients"}` returns a map of pid to `username`, `thumb`, `status`, `initialized`, `suspended`, `ready`; `{"request":"enable_mc","value":true|false}` toggles `multi_client`.
+- `POST /execute_script`: `{"script":"...","client_id":"<pid>"}` queues a Lua script. Returns `ok:false, suspended:true` when the module is parked, or `initialized:false` while Roblox is still loading.
 
-Старый протокол с raw TCP и длиной кадра удалён. HTTP-маршруты используют `tools\bridge-send.py`, `tools\bridge-control.py`, `tools\exec-probe.py`, `tools\auto_sunc.py`, `tools\auto_debunc.py`, `tools\send_script.py` и `tools\AstolfoMcp`.
+The old raw TCP length-framed protocol has been removed. The HTTP routes are used by `tools\bridge-send.py`, `tools\bridge-control.py`, `tools\exec-probe.py`, `tools\auto_sunc.py`, `tools\auto_debunc.py`, `tools\send_script.py` and `tools\AstolfoMcp`.
 
-## Workspace и Auto-Execute
+## Workspace and Auto-Execute
 
-`Workspace` — песочница файловой системы: скрипты, вывод `saveinstance`, лог хоста. `Auto-Execute` сканируется после каждой успешной инжекции (и после возобновления запаркованного модуля); каждый `*.lua` запускается в своём `task.spawn`, чтобы yield одного скрипта не блокировал остальные. Портативный лаунчер создаёт обе папки рядом с собой и передаёт путь через `--root "<folder>"` (и `ASTOLFO_ROOT` для старых хостов). Хост пишет корень в `%APPDATA%\Astolfo\workspace-path.txt`, модуль читает его при старте. Хост, запущенный из папки сборки, держит папки рядом с exe.
+`Workspace` is the filesystem sandbox: scripts, `saveinstance` output and the host log. `Auto-Execute` is scanned after every successful injection (and after a parked module is resumed); each `*.lua` file runs in its own `task.spawn`, so a yielding script does not block the others. The portable launcher creates both folders next to itself and passes the path via `--root "<folder>"` (and `ASTOLFO_ROOT` for older hosts). The host publishes the root in `%APPDATA%\Astolfo\workspace-path.txt`; the module reads it at boot. A host started from a build folder keeps the folders next to the executable.
 
-`Scripts` — папка по умолчанию для открытия и сохранения скриптов. `%LOCALAPPDATA%\Astolfo` хранит лицензию, кэш и токены экземпляров; `%APPDATA%\Astolfo` — настройки и конфиг Discord.
+`Scripts` is the default folder for opening and saving scripts. `%LOCALAPPDATA%\Astolfo` stores the license, cache and instance tokens; `%APPDATA%\Astolfo` stores settings and the Discord config.
 
-## Обновления и проверки
+## Updates and checks
 
-Удалённая загрузка модуля и автообновление в локальной сборке отключены: инжект берёт `Astolfo Module.dll` и `ManualMapper.exe` из payload (или из папки сборки) и не запускает запрос обновления. Проверки лицензии и policy работают как обычно (`https://athaya.alwaysdata.net/astolfo/v1`).
+Remote module downloads and automatic updates are disabled in this local build: injection resolves `Astolfo Module.dll` and `ManualMapper.exe` from the payload (or the build folder) and does not start an update request. License and policy checks still run as usual (`https://athaya.alwaysdata.net/astolfo/v1`).
 
-## Требования
+## Requirements
 
-Нужен Microsoft Edge WebView2 Runtime. UI-ассеты (`Host/ui`) встраиваются в `Astolfo.Core.exe` как ресурсы и отдаются из памяти, папка `ui` рядом с exe не нужна.
+Microsoft Edge WebView2 Runtime is required. The UI assets (`Host/ui`) are embedded into `Astolfo.Core.exe` as resources and served from memory; no `ui` folder is needed next to the exe.
 
 ## Discord RPC
 
-`DiscordPresence.cs` подключается к локальному `discord-ipc-*` и держит `SET_ACTIVITY`, пока запущен хост. В активности видны ссылка на приглашение, статус подключения клиента и кнопка Visit на `https://discord.gg/haM5KSREFv`.
+`DiscordPresence.cs` connects to the local `discord-ipc-*` pipe and keeps a `SET_ACTIVITY` frame alive while the host runs. The activity shows the invite link, whether a client is attached, and a Visit button that opens `https://discord.gg/haM5KSREFv`.
 
-Имя приложения в Discord задаёт application id, а не payload RPC. По умолчанию используется публичный id (отображается как "AstolfoBot"). Свой id можно положить в `%APPDATA%\Astolfo\discord-client-id.txt`. Остальные поля читаются из `%APPDATA%\Astolfo\discord-rpc.json` и перечитываются примерно раз в 15 секунд:
+Discord renders the application name from the application id, not from the RPC payload. The default public id is used and shows as "AstolfoBot". Put a custom id into `%APPDATA%\Astolfo\discord-client-id.txt` to change it. Other fields are read from `%APPDATA%\Astolfo\discord-rpc.json` and re-read about every 15 seconds:
 
 ```json
 {
@@ -70,4 +70,4 @@ Auto-attach по умолчанию выключен и работает тол�
 }
 ```
 
-Если `details` и `state` пустые, показываются `Tab: <текущая вкладка>` и `Injected - PID: <pid Roblox>`. Поле `largeImage` принимает ключ ассета приложения или https-URL. Кнопок максимум две. Закрытие хоста снимает активность.
+With empty `details` and `state`, the activity shows `Tab: <current tab>` and `Injected - PID: <Roblox pid>`. `largeImage` accepts an application asset key or an https URL. At most two buttons are allowed. Closing the host clears the activity because the pipe closes.

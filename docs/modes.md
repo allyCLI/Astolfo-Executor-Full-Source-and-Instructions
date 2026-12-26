@@ -1,27 +1,27 @@
-# Режимы Host
+# Host modes
 
-## Hyperion Emulator (по умолчанию)
+## Hyperion Emulator (default)
 
-Хост ищет установленный клиент `0.751.0.7511602` (`version-c1f9d027352b4852`) в `%LOCALAPPDATA%\Bloxstrap\Versions`, `%LOCALAPPDATA%\Fishstrap\Versions` и `%LOCALAPPDATA%\Roblox\Versions`. Совпадение проверяется по размеру и SHA-256 `RobloxPlayerBeta.exe`, поэтому подходят и папки-алиасы с тем же бинарником.
+The host looks for the installed `0.751.0.7511602` (`version-c1f9d027352b4852`) client in `%LOCALAPPDATA%\Bloxstrap\Versions`, `%LOCALAPPDATA%\Fishstrap\Versions` and `%LOCALAPPDATA%\Roblox\Versions`. It matches `RobloxPlayerBeta.exe` by size and SHA-256, so alias folders with the same binary are accepted.
 
-Для запуска собирается теневая папка: файлы клиента подключаются hardlink'ами (или копируются, если hardlink недоступен), `puhh.dll` кладётся как `RobloxPlayerBeta.dll`, рядом — `Astolfo Module.dll` и `emu.ini`. Запускается `RobloxPlayerBeta.exe` из теневой папки. Установленный Roblox не изменяется.
+A shadow folder is assembled for launch: client files are hardlinked (or copied when hardlinks are unavailable), `puhh.dll` is placed as `RobloxPlayerBeta.dll`, with `Astolfo Module.dll` and `emu.ini` next to it. Then `RobloxPlayerBeta.exe` starts from the shadow folder. The installed Roblox is not modified.
 
-Требования: `puhh.dll` рядом с `Astolfo.Core.exe`, установленный клиент нужной версии, `Astolfo Module.dll`.
+Requirements: `puhh.dll` next to `Astolfo.Core.exe`, the installed client build and `Astolfo Module.dll`.
 
 ## Solara
 
-Режим для уже запущенного `RobloxPlayerBeta.exe`. Хост проверяет SHA-256 `RobloxPlayerBeta.dll` и запускает `ManualMapper.exe` для ручного маппинга `Astolfo Module.dll` без патчей Hyperion. Поддерживается только `0.751.0.7511605` (`version-52ce6b53b208434f`).
+For a running `RobloxPlayerBeta.exe`. The host checks the SHA-256 of `RobloxPlayerBeta.dll` and starts `ManualMapper.exe` to manually map `Astolfo Module.dll` without Hyperion patches. Only `0.751.0.7511605` (`version-52ce6b53b208434f`) is supported.
 
-Auto-attach выключен по умолчанию. Если включить, хост сам подключится к подходящему запущенному клиенту; в режиме Hyperion Emulator автоинжекта нет.
+Auto-attach is off by default. When enabled, the host attaches to a matching running client by itself; Hyperion Emulator mode never auto-injects.
 
 ## Hyperion Patcher
 
-Отключён в этой сборке.
+Disabled in this build.
 
-## Что выбрать
+## Which mode to use
 
-| Ситуация | Режим |
+| Situation | Mode |
 | --- | --- |
-| Установлен клиент `0.751.0.7511602` (`version-c1f9d027352b4852`) | Hyperion Emulator |
-| Нужно подключиться к запущенному Roblox `0.751.0.7511605` | Solara |
-| Другая версия Roblox | не поддерживается |
+| The installed client is `0.751.0.7511602` (`version-c1f9d027352b4852`) | Hyperion Emulator |
+| Need to attach to a running Roblox `0.751.0.7511605` | Solara |
+| Any other Roblox version | not supported |

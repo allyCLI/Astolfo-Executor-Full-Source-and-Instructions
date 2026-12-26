@@ -1,22 +1,22 @@
-# Сборка из исходников
+# Building from source
 
-## Требования
+## Requirements
 
 - Windows 10/11 x64.
-- Visual Studio 18 с toolset `v145` (MSVC) и Windows SDK 10.
+- Visual Studio 18 with the `v145` (MSVC) toolset and Windows SDK 10.
 - .NET 8 SDK.
 - PowerShell 5.1+.
-- Microsoft Edge WebView2 Runtime (для запуска хоста).
+- Microsoft Edge WebView2 Runtime (to run the host).
 
-Проекты `Astolfo.vcxproj` и `ManualMapper\injector.vcxproj` собираются в `Release|x64`. Команды ниже выполняются из корня репозитория в консоли, где доступен `MSBuild.exe` (Developer PowerShell for VS), либо укажите полный путь к MSBuild. Если установлен другой toolset, поменяйте `PlatformToolset` в соответствующих vcxproj.
+`Astolfo.vcxproj` and `ManualMapper\injector.vcxproj` build as `Release|x64`. Run the commands below from the repository root in a shell where `MSBuild.exe` is available (Developer PowerShell for VS), or use the full path to MSBuild. If a different toolset is installed, change `PlatformToolset` in the corresponding vcxproj.
 
-## Модуль
+## Module
 
 ```powershell
 MSBuild.exe Astolfo.vcxproj /p:Configuration=Release /p:Platform=x64 /m /v:minimal
 ```
 
-Выход: `build\bin\x64\Release\Astolfo Module.dll`.
+Output: `build\bin\x64\Release\Astolfo Module.dll`.
 
 ## ManualMapper
 
@@ -25,7 +25,7 @@ MSBuild.exe ManualMapper\injector.vcxproj /p:Configuration=Release /p:Platform=x
 Copy-Item ManualMapper\x64\Release\injector.exe Host\ManualMapper.exe -Force
 ```
 
-Хост и упаковка ищут `Host\ManualMapper.exe`, а проект собирается под именем `injector.exe`.
+The host and packaging scripts expect `Host\ManualMapper.exe`, while the project builds `injector.exe`.
 
 ## Host
 
@@ -33,70 +33,70 @@ Copy-Item ManualMapper\x64\Release\injector.exe Host\ManualMapper.exe -Force
 dotnet build Host\Astolfo.Host.csproj -c Release
 ```
 
-Выход: `Host\bin\Release\net8.0-windows\Astolfo.Core.exe`. Проект копирует рядом `Astolfo Module.dll`, `ManualMapper.exe` и `puhh.dll`, если они есть на момент сборки.
+Output: `Host\bin\Release\net8.0-windows\Astolfo.Core.exe`. The project copies `Astolfo Module.dll`, `ManualMapper.exe` and `puhh.dll` next to it when those files exist at build time. Running from the build folder uses these files.
 
-## MCP-сервер (опционально)
+## MCP server (optional)
 
 ```powershell
 dotnet build tools\AstolfoMcp\Astolfo.Mcp.csproj -c Release
 ```
 
-Выход: `tools\AstolfoMcp\bin\Release\net8.0\Astolfo.Mcp.exe`.
+Output: `tools\AstolfoMcp\bin\Release\net8.0\Astolfo.Mcp.exe`.
 
-## LicenseTool (опционально)
+## LicenseTool (optional)
 
 ```powershell
 dotnet build LicenseTool\Astolfo.LicenseTool.csproj -c Release
 ```
 
-## Портативная сборка
+## Portable build
 
 ```powershell
 .\tools\package-portable.ps1
 .\tools\finish-package.ps1
 ```
 
-`package-portable.ps1` публикует Host и MCP как self-contained single-file приложения, собирает payload в `%TEMP%\astolfo-portable-payload` и требует готовый `Astolfo Module.dll`, `Host\ManualMapper.exe` и `Host\puhh.dll`. `finish-package.ps1` запечатывает payload в лаунчер и пересоздаёт архивы.
+`package-portable.ps1` publishes Host and MCP as self-contained single-file apps and assembles the payload in `%TEMP%\astolfo-portable-payload`. It requires the built `Astolfo Module.dll`, `Host\ManualMapper.exe` and `Host\puhh.dll`. `finish-package.ps1` seals the payload into the launcher and recreates the archives.
 
-В `dist\` после этого лежат два файла:
+`dist\` then contains exactly two files:
 
-- `Astolfo.exe` — портативный лаунчер;
-- `Astolfo-build-<дата>.zip` — архив payload.
+- `Astolfo.exe`: portable launcher;
+- `Astolfo-build-<date>.zip`: payload archive.
 
-Промежуточный `Astolfo-PortablePayload.zip` остаётся в `build\release-staging`. Параметры `-Version`, `-BuildDate`, `-CertificateThumbprint` и `-RequireSignedManifest` у `finish-package.ps1` задают версию, дату, подпись Authenticode и подписанный манифест.
+The intermediate `Astolfo-PortablePayload.zip` stays in `build\release-staging`. The `finish-package.ps1` parameters `-Version`, `-BuildDate`, `-CertificateThumbprint` and `-RequireSignedManifest` set the version, date, Authenticode signature and signed manifest.
 
-## Защита и публикация
+## Protection and publishing
 
-Для релиза с VMProtect Professional 3.10.x:
+For a VMProtect Professional 3.10.x release:
 
 ```powershell
-.\tools\protect-release.ps1 -VmProtectCon '<путь к VMProtect_Con,2.exe>'
+.\tools\protect-release.ps1 -VmProtectCon '<path to VMProtect_Con,2.exe>'
 ```
 
-Скрипт защищает нативный модуль профилем `tools\vmprotect\Astolfo.NativePack.vmp` (лимит файла для сайта — 8 MiB), затем собирает портативный пакет. Профиль `Astolfo.ManagedPack.vmp` используется для управляемых сборок. Передавать .NET single-file бинарники через нативный профиль нельзя: CLR не запустит защищённый файл.
+The script protects the native module with `tools\vmprotect\Astolfo.NativePack.vmp` (site file limit is 8 MiB) and then builds the portable package. `Astolfo.ManagedPack.vmp` is used for managed assemblies. Do not pass .NET single-file binaries through the native profile: the CLR will not start the protected file.
 
-Публикация runtime-файлов (`Astolfo Module.dll`, `decompiler.exe.zip`, `ManualMapper.exe`) на сайт:
+Publishing runtime files (`Astolfo Module.dll`, `decompiler.exe.zip`, `ManualMapper.exe`) to the site:
 
 ```powershell
 $env:ASTOLFO_ADMIN_TOKEN = '<admin token>'
 .\tools\publish-release.ps1 -Upload
-# или только один файл:
+# or a single file:
 .\tools\upload-module.ps1 -Path 'build\bin\x64\Release\Astolfo Module.dll'
 ```
 
-Без токена публикация не выполняется. Токен не хранится в репозитории.
+Publishing fails without a token. The token is never stored in the repository.
 
-## Если MSBuild или сеть ругаются на прокси и сертификаты
+## If MSBuild or network commands fail due to proxy or certificates
 
-В текущей сессии PowerShell:
+In the current PowerShell session:
 
 ```powershell
 Remove-Item Env:http_proxy, Env:https_proxy, Env:SSL_CERT_DIR, Env:SSL_CERT_FILE -ErrorAction SilentlyContinue
 $env:no_proxy = '*'
 ```
 
-## Примечания
+## Notes
 
-- `Host\puhh.dll` — готовый бинарный компонент Hyperion Emulator, не собирается из исходников.
-- `third_party\tovek\decompiler.exe` — готовый декомпилятор (MIT), лицензия рядом: `third_party\tovek\LICENSE.txt`.
-- `Host\Astolfo Module.dll` и `Host\ManualMapper.exe` в репозиторий не входят: это копии собранных `src` и `ManualMapper`.
+- `Host\puhh.dll` is a prebuilt binary component of Hyperion Emulator and is not built from source.
+- `third_party\tovek\decompiler.exe` is a prebuilt decompiler (MIT); its license is in `third_party\tovek\LICENSE.txt`.
+- `Host\Astolfo Module.dll` and `Host\ManualMapper.exe` are not tracked: they are copies of the built `src` and `ManualMapper` outputs.

@@ -1,46 +1,46 @@
-# Установка и запуск
+# Installation and usage
 
-## Что нужно
+## Requirements
 
 - Windows 10/11 x64.
-- Microsoft Edge WebView2 Runtime (в Windows 11 обычно уже установлен).
-- Лицензионный ключ и invite-код.
-- Roblox нужной версии:
-  - для Hyperion Emulator (режим по умолчанию) — `0.751.0.7511602` (`version-c1f9d027352b4852`);
-  - для Solara — `0.751.0.7511605` (`version-52ce6b53b208434f`).
+- Microsoft Edge WebView2 Runtime (usually already installed on Windows 11).
+- A license key and invite code.
+- The required Roblox version:
+  - Hyperion Emulator (default mode): `0.751.0.7511602` (`version-c1f9d027352b4852`);
+  - Solara: `0.751.0.7511605` (`version-52ce6b53b208434f`).
 
-## Запуск
+## Launch
 
-1. Если нужен режим Solara, сначала запустите Roblox и войдите в игру.
-2. Запустите `Astolfo.exe` из папки сборки и подтвердите запрос UAC: хосту нужны права администратора для маппинга модуля.
-3. В окне входа укажите лицензионный ключ и invite-код.
-4. Выберите режим в списке:
-   - **Hyperion Emulator**: хост сам запустит Roblox в теневой папке с `puhh.dll` и загрузит модуль примерно через 5 секунд после старта клиента;
-   - **Solara**: подключение к уже запущенному Roblox `0.751.0.7511605`.
-5. Дождитесь клиента в списке, выберите его и нажмите иконку вилки (inject).
-6. Вставьте скрипт в редактор и нажмите Execute.
+1. For Solara, start Roblox and join a game first.
+2. Run `Astolfo.exe` from the build folder and accept the UAC prompt: the host needs administrator rights to map the module.
+3. Enter the license key and invite code in the login window.
+4. Pick a mode from the list:
+   - **Hyperion Emulator**: the host starts Roblox in a shadow folder with `puhh.dll` and loads the module about 5 seconds after the client starts;
+   - **Solara**: attaches to a running Roblox `0.751.0.7511605`.
+5. Wait for the client to appear in the list, select it and click the plug icon (inject).
+6. Paste a script into the editor and click Execute.
 
-Auto-attach в настройках по умолчанию выключен и работает только в режиме Solara.
+Auto-attach in settings is off by default and only works in Solara mode.
 
-## Папки
+## Folders
 
-Рядом с `Astolfo.exe` (или с exe хоста при запуске из папки сборки) создаются:
+Created next to `Astolfo.exe` (or next to the host exe when launched from a build folder):
 
-- `Workspace` — песочница файловой системы: `readfile`, `writefile`, `listfiles`, вывод `saveinstance`, логи;
-- `Scripts` — папка по умолчанию для открытия и сохранения скриптов;
-- `Auto-Execute` — `*.lua` из этой папки выполняются после каждой успешной инжекции.
+- `Workspace`: filesystem sandbox for `readfile`, `writefile`, `listfiles`, `saveinstance` output and logs;
+- `Scripts`: default folder for opening and saving scripts;
+- `Auto-Execute`: every `*.lua` file in this folder runs after each successful injection.
 
-Служебные данные:
+Service data:
 
-- `%LOCALAPPDATA%\Astolfo` — лицензия, кэш, токены экземпляров (`instances\<pid>.token`), логи;
-- `%APPDATA%\Astolfo` — настройки, конфиг Discord RPC, `workspace-path.txt`, `mcp\`.
+- `%LOCALAPPDATA%\Astolfo`: license, cache, instance tokens (`instances\<pid>.token`), logs;
+- `%APPDATA%\Astolfo`: settings, Discord RPC config, `workspace-path.txt`, `mcp\`.
 
-## Закрытие хоста
+## Closing the host
 
-При закрытии хоста модуль паркуется: хуки и Luau-окружение снимаются, Roblox продолжает работать. Повторный запуск хоста возвращает модуль в работу без перезапуска Roblox.
+When the host closes, the module is parked: hooks and the Luau environment are removed, while Roblox keeps running. Starting the host again re-arms the module without restarting Roblox.
 
-## Важно
+## Notes
 
-- Исполнитель работает только с указанными версиями Roblox. После обновления Roblox хост откажется инжектить неподдерживаемую сборку.
-- Не запускайте чужие скрипты без проверки: скрипт получает доступ к файлам в `Workspace` и сетевые запросы.
-- Использование сторонних инструментов может нарушать правила Roblox. Аккаунт может быть заблокирован.
+- The executor supports only the Roblox versions listed above. After a Roblox update the host refuses unsupported builds.
+- Do not run untrusted scripts: a script gets access to files in `Workspace` and to network requests.
+- Using third-party tools may violate Roblox rules. Your account can be banned.
