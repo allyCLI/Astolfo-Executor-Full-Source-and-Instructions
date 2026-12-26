@@ -1,0 +1,319 @@
+﻿<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>AstolfoHook</title>
+    <link rel="stylesheet" href="/fonts.css">
+    <link rel="stylesheet" href="/app.css">
+    <link rel="stylesheet" href="/editor.css">
+    <script defer src="/vs/loader.js"></script>
+    <script defer src="/app.js"></script>
+  </head>
+  <body class="enable-motion underline-links">
+    <div id="root">
+      <div class="page-container">
+        <div id="login-screen" class="login-screen" aria-label="AstolfoHook login">
+          <form id="login-form" class="login-card">
+            <div class="login-brand-row">
+              <div class="login-brand-copy">
+                <h1 aria-label="AstolfoHook"><span class="login-brand-slot"><span class="login-brand-name">AstolfoHook</span></span></h1>
+              </div>
+            </div>
+            <div class="login-fields">
+              <label class="login-field">
+                <span>License</span>
+                <input id="license-input" name="license" type="password" autocomplete="off" spellcheck="false" placeholder="Enter license key" required>
+              </label>
+              <label class="login-field">
+                <span>Invite code</span>
+                <input id="invite-input" name="invite" type="password" autocomplete="off" spellcheck="false" placeholder="Enter invite code" required>
+              </label>
+              <label class="remember-row">
+                <input id="remember-input" type="checkbox">
+                <span class="remember-box" aria-hidden="true"><svg viewBox="0 0 12 12" focusable="false"><path d="M2 6.1 4.6 8.7 10 3.3"></path></svg></span>
+                <span>Remember me</span>
+              </label>
+            </div>
+            <button id="login-submit" class="login-submit" type="submit">
+              <span>Continue</span>
+              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14"></path>
+                <path d="m13 6 6 6-6 6"></path>
+              </svg>
+            </button>
+            <p id="login-status" class="login-status" role="status" aria-live="polite"></p>
+          </form>
+        </div>
+        <div id="caption" class="title-bar">
+          <div class="heading">
+            <div class="brand-lockup">
+              <h1 class="branding">AstolfoHook</h1>
+            </div>
+            <button class="tab-dropdown-button" type="button" aria-haspopup="menu" aria-expanded="false" data-state="closed">
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="tabler-icon tabler-icon-file-code " data-icon>
+                <path d="M14 3v4a1 1 0 0 0 1 1h4"></path>
+                <path d="M17 21h-10a2 2 0 0 1 -2 -2v-14a2 2 0 0 1 2 -2h7l5 5v11a2 2 0 0 1 -2 2z"></path>
+                <path d="M10 13l-1 2l1 2"></path>
+                <path d="M14 13l1 2l-1 2"></path>
+              </svg>
+              <h1 id="mode-label" class="label">Hyperion Emulator</h1>
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="tabler-icon tabler-icon-chevron-down " data-chevron>
+                <path d="M6 9l6 6l6 -6"></path>
+              </svg>
+            </button>
+            <a class="contact-button" href="https://t.me/boullan" target="_blank" rel="noopener noreferrer" aria-label="Contact boullan">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.4 3.2 3.5 10.1c-1.2.5-1.2 1.1-.2 1.5l4.5 1.4 1.7 5.3c.2.7.4.8.9.8.4 0 .6-.2.9-.5l2.2-2.1 4.5 3.3c.8.5 1.4.2 1.6-.8l2.8-13.3c.3-1.2-.4-1.7-1.3-1.2ZM9 13.2l8.7-5.5c.4-.2.8-.1.5.2l-7.2 6.5-.3 3.1-1.7-4.3Z"></path></svg>
+              <span>Contact</span>
+            </a>
+            <button id="settings-button" class="settings-button" type="button" aria-haspopup="dialog" aria-expanded="false">
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"></path>
+                <circle cx="12" cy="12" r="3"></circle>
+              </svg>
+              <span>Settings</span>
+            </button>
+            <div class="connection-status offline" role="status" aria-live="polite" aria-label="Offline" title="Astolfo bridge: offline">
+              <span class="status-text">offline</span>
+            </div>
+          </div>
+          <div class="window-controls">
+            <button class="control" aria-label="Minimize">
+              <svg id="minimize" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 10 11" fill="none">
+                <path d="M1.66699 8.83325H8.33366" stroke="#C5C5C5" stroke-linecap="round" stroke-linejoin="round"></path>
+              </svg>
+            </button>
+            <button class="control" aria-label="Close window">
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="tabler-icon tabler-icon-x " id="close">
+                <path d="M18 6l-12 12"></path>
+                <path d="M6 6l12 12"></path>
+              </svg>
+            </button>
+          </div>
+        </div>
+        <div class="tab-bar-search">
+          <div dir="ltr" class="ScrollAreaRoot" style="position: relative; --radix-scroll-area-corner-width: 0px; --radix-scroll-area-corner-height: 0px;">
+            <div data-radix-scroll-area-viewport="" class="ScrollAreaViewport" style="overflow: scroll;">
+              <div style="min-width: 100%; display: table;">
+                <div class="tab-bar">
+                  <div class="tab" data-active="true" role="button" tabindex="0" aria-disabled="false">
+                    <div icon="line-md:file" class="iconify">
+                      <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" width="1em" height="1em" viewBox="0 0 24 24">
+                        <g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2">
+                          <path stroke-dasharray="64" stroke-dashoffset="64" d="M13.5 3l5.5 5.5v11.5c0 0.55 -0.45 1 -1 1h-12c-0.55 0 -1 -0.45 -1 -1v-16c0 -0.55 0.45 -1 1 -1Z">
+                            <animate fill="freeze" attributeName="stroke-dashoffset" dur="0.6s" values="64;0"></animate>
+                          </path>
+                          <path d="M14.5 3.5l2.25 2.25l2.25 2.25z" opacity="0">
+                            <animate fill="freeze" attributeName="d" begin="0.6s" dur="0.2s" values="M14.5 3.5l2.25 2.25l2.25 2.25z;M14.5 3.5l0 4.5l4.5 0z"></animate>
+                            <set fill="freeze" attributeName="opacity" begin="0.6s" to="1"></set>
+                          </path>
+                        </g>
+                      </svg>
+                    </div>
+                    <h1 class="tab-title">Untitled Tab</h1>
+                    <button class="close-tab-btn" aria-label="Close tab">
+                      <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="tabler-icon tabler-icon-x ">
+                        <path d="M18 6l-12 12"></path>
+                        <path d="M6 6l12 12"></path>
+                      </svg>
+                    </button>
+                  </div>
+                  <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#808080" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="tabler-icon tabler-icon-plus " id="new-tab" role="button" tabindex="0" aria-label="New tab">
+                    <path d="M12 5l0 14"></path>
+                    <path d="M5 12l14 0"></path>
+                  </svg>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="search-bar">
+            <div class="search-input-container">
+              <svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="tabler-icon tabler-icon-search " data-icon>
+                <path d="M10 10m-7 0a7 7 0 1 0 14 0a7 7 0 1 0 -14 0"></path>
+                <path d="M21 21l-6 -6"></path>
+              </svg>
+              <input type="text" class="search-input" aria-label="Search workspace" placeholder="Search...">
+            </div>
+          </div>
+        </div>
+        <div class="scripting-content-group">
+          <div class="editor-console-container">
+            <div class="resizeable-panel-group">
+              <div id="upper" class="panel">
+                <div class="text-editor">
+                  <div class="editor-container"><div id="editor"></div></div>
+                  <div class="editor-controls-container">
+                    <button data-action="execute" data-active="false" disabled="" class="button">
+                      <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" stroke="none" class="tabler-icon tabler-icon-caret-right-filled ">
+                        <path d="M9 6c0 -.852 .986 -1.297 1.623 -.783l.084 .076l6 6a1 1 0 0 1 .083 1.32l-.083 .094l-6 6l-.094 .083l-.077 .054l-.096 .054l-.036 .017l-.067 .027l-.108 .032l-.053 .01l-.06 .01l-.057 .004l-.059 .002l-.059 -.002l-.058 -.005l-.06 -.009l-.052 -.01l-.108 -.032l-.067 -.027l-.132 -.07l-.09 -.065l-.081 -.073l-.083 -.094l-.054 -.077l-.054 -.096l-.017 -.036l-.027 -.067l-.032 -.108l-.01 -.053l-.01 -.06l-.004 -.057l-.002 -12.059z"></path>
+                      </svg>
+                      <span>Execute</span>
+                    </button>
+                    <button data-action="clear" data-active="true" class="button">
+                      <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="tabler-icon tabler-icon-trash ">
+                        <path d="M4 7l16 0"></path>
+                        <path d="M10 11l0 6"></path>
+                        <path d="M14 11l0 6"></path>
+                        <path d="M5 7l1 12a2 2 0 0 0 2 2h8a2 2 0 0 0 2 -2l1 -12"></path>
+                        <path d="M9 7v-3a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v3"></path>
+                      </svg>
+                      <span>Clear</span>
+                    </button>
+                    <button data-action="open" data-active="true" class="button">
+                      <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="tabler-icon tabler-icon-folder-open ">
+                        <path d="M5 19l2.757 -7.351a1 1 0 0 1 .936 -.649h12.307a1 1 0 0 1 .986 1.164l-.996 5.211a2 2 0 0 1 -1.964 1.625h-14.026a2 2 0 0 1 -2 -2v-11a2 2 0 0 1 2 -2h4l3 3h7a2 2 0 0 1 2 2v2"></path>
+                      </svg>
+                      <span>Open</span>
+                    </button>
+                    <button data-action="save" data-active="true" class="button">
+                      <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="tabler-icon tabler-icon-device-floppy ">
+                        <path d="M6 4h10l4 4v10a2 2 0 0 1 -2 2h-12a2 2 0 0 1 -2 -2v-12a2 2 0 0 1 2 -2"></path>
+                        <path d="M12 14m-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0"></path>
+                        <path d="M14 4l0 4l-6 0l0 -4"></path>
+                      </svg>
+                      <span>Save</span>
+                    </button>
+                    <div class="editor-controls-seperator"></div>
+                    <div id="process-controls-container">
+                      <div id="attach" aria-label="Inject" title="Select a Roblox client, then inject Astolfo Module" icon="ph:plugs" class="iconify">
+                        <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" width="1em" height="1em" viewBox="0 0 256 256">
+                          <path fill="currentColor" d="M149.66 138.34a8 8 0 0 0-11.32 0L120 156.69L99.31 136l18.35-18.34a8 8 0 0 0-11.32-11.32L88 124.69l-18.34-18.35a8 8 0 0 0-11.32 11.32l6.35 6.34l-23.32 23.31a32 32 0 0 0 0 45.26l5.38 5.37l-28.41 28.4a8 8 0 0 0 11.32 11.32l28.4-28.41l5.37 5.38a32 32 0 0 0 45.26 0L132 191.31l6.34 6.35a8 8 0 0 0 11.32-11.32L131.31 168l18.35-18.34a8 8 0 0 0 0-11.32m-52.29 65a16 16 0 0 1-22.62 0l-22.06-22.09a16 16 0 0 1 0-22.62L76 135.31L120.69 180Zm140.29-185a8 8 0 0 0-11.32 0l-28.4 28.41l-5.37-5.38a32.05 32.05 0 0 0-45.26 0L124 64.69l-6.34-6.35a8 8 0 0 0-11.32 11.32l80 80a8 8 0 0 0 11.32-11.32l-6.35-6.34l23.32-23.31a32 32 0 0 0 0-45.26l-5.38-5.37l28.41-28.4a8 8 0 0 0 0-11.32m-34.35 79L180 120.69L135.31 76l23.32-23.31a16 16 0 0 1 22.62 0l22.06 22a16 16 0 0 1 0 22.68Z"></path>
+                        </svg>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="resizeable-panel-resize-handle" role="separator" tabindex="0" aria-label="Output height" aria-orientation="horizontal" aria-controls="upper" aria-valuemin="30" aria-valuemax="88" aria-valuenow="70"></div>
+              <div id="lower" class="panel">
+                <div class="console">
+                  <div class="title-bar" role="button" tabindex="0" aria-expanded="true">
+                    <h2 id="output-title">Output</h2>
+                    <button id="clear-output" type="button" title="Clear Output" aria-label="Clear Output">
+                      <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M3 6h18"></path>
+                        <path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+                        <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path>
+                        <path d="M10 11v6"></path>
+                        <path d="M14 11v6"></path>
+                      </svg>
+                    </button>
+                    <div icon="tabler:chevron-up" data-chevron data-state="open" class="iconify">
+                      <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" width="1em" height="1em" viewBox="0 0 24 24">
+                        <path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m6 15l6-6l6 6"></path>
+                      </svg>
+                    </div>
+                  </div>
+                  <div class="output-box">
+                    <div class="terminal-gutter">
+                      <div class="terminal" role="log" aria-label="Output"></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="right-container">
+            <div class="script-list">
+              <div class="script-list-section" data-state="closed">
+                <div class="script-list-section-header" role="button" tabindex="0" aria-expanded="true">
+                  <div icon="streamline:workspace-desk" class="iconify">
+                    <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" width="1em" height="1em" viewBox="0 0 14 14">
+                      <path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" d="M12.906 13.5V9.134c0-.612-.496-1.109-1.109-1.109H2.202c-.612 0-1.108.497-1.108 1.109V13.5m8.942-13H3.963a.784.784 0 0 0-.784.784v3.599c0 .433.351.784.784.784h6.073a.784.784 0 0 0 .784-.784V1.284A.784.784 0 0 0 10.036.5M7 5.667v2.358m-5.906 2.187h11.813"></path>
+                    </svg>
+                  </div>
+                  <h1 data-title>Workspace</h1>
+                  <div icon="tabler:chevron-up" data-chevron class="iconify">
+                    <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" width="1em" height="1em" viewBox="0 0 24 24">
+                      <path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m6 15l6-6l6 6"></path>
+                    </svg>
+                  </div>
+                </div>
+              </div>
+              <div class="workspace-content"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div id="close-dialog-backdrop" class="dialog-backdrop" hidden>
+      <section class="confirm-dialog" role="dialog" aria-modal="true" aria-labelledby="close-dialog-title" aria-describedby="close-dialog-copy">
+        <div class="dialog-kicker">Unsaved changes</div>
+        <h2 id="close-dialog-title">Close Astolfo?</h2>
+        <p id="close-dialog-copy">Your current script has unsaved edits.</p>
+        <div class="dialog-actions">
+          <button id="dialog-cancel" class="dialog-button dialog-secondary" type="button">Keep editing</button>
+          <button id="dialog-confirm" class="dialog-button dialog-danger" type="button">Close window</button>
+        </div>
+      </section>
+    </div>
+    <div id="settings-backdrop" class="dialog-backdrop" hidden>
+      <section class="settings-panel" role="dialog" aria-modal="true" aria-labelledby="settings-title">
+        <div class="settings-header">
+          <div>
+            <h2 id="settings-title">Settings</h2>
+          </div>
+          <button id="settings-close" class="settings-close" type="button" aria-label="Close settings">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"></path></svg>
+          </button>
+        </div>
+        <div class="settings-list">
+          <label class="settings-row">
+            <span><strong>Interface animations</strong><small>Keep subtle transitions and typing effects.</small></span>
+            <span class="toggle-switch"><input id="setting-motion" type="checkbox" checked><span class="toggle-track"></span></span>
+          </label>
+          <label class="settings-row">
+            <span><strong>Auto-attach</strong><small>Inject new Roblox clients automatically.</small></span>
+            <span class="toggle-switch"><input id="setting-auto-attach" type="checkbox"><span class="toggle-track"></span></span>
+          </label>
+          <label class="settings-row">
+            <span><strong>Multi-instance mode</strong><small>Let Auto-attach manage every visible Roblox client.</small></span>
+            <span class="toggle-switch"><input id="setting-multi-instance" type="checkbox"><span class="toggle-track"></span></span>
+          </label>
+          <label class="settings-row">
+            <span><strong>Discord RPC</strong><small>Show Astolfo, UNC and sUNC status in Discord.</small></span>
+            <span class="toggle-switch"><input id="setting-discord-rpc" type="checkbox" checked><span class="toggle-track"></span></span>
+          </label>
+          <label class="settings-row">
+            <span><strong>Show active tab in Discord</strong><small>Include the current editor tab in the activity.</small></span>
+            <span class="toggle-switch"><input id="setting-rpc-tab" type="checkbox" checked><span class="toggle-track"></span></span>
+          </label>
+          <label class="settings-row">
+            <span><strong>Confirm before close</strong><small>Show an in-app dialog for unsaved edits.</small></span>
+            <span class="toggle-switch"><input id="setting-confirm-close" type="checkbox" checked><span class="toggle-track"></span></span>
+          </label>
+          <label class="settings-row">
+            <span><strong>Editor minimap</strong><small>Show the code overview on the right.</small></span>
+            <span class="toggle-switch"><input id="setting-minimap" type="checkbox" checked><span class="toggle-track"></span></span>
+          </label>
+          <label class="settings-row">
+            <span><strong>Compact tabs</strong><small>Use tighter spacing for multiple scripts.</small></span>
+            <span class="toggle-switch"><input id="setting-compact-tabs" type="checkbox"><span class="toggle-track"></span></span>
+          </label>
+          <div class="settings-row settings-row-static">
+            <span><strong>License</strong><small id="license-detail" role="status" aria-live="polite">Checking license…</small></span>
+          </div>
+          <div class="settings-row settings-row-static mcp-settings-row">
+            <span><strong>MCP for Codex / Claude</strong><small id="mcp-status" role="status" aria-live="polite">Prepare a local project MCP configuration.</small></span>
+            <button id="mcp-copy-config" class="dialog-button dialog-secondary" type="button">Copy config</button>
+          </div>
+          <button id="reset-device" class="settings-row settings-action" type="button">
+            <span><strong>Reset device</strong><small>Clear the device binding through support or the license service.</small></span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"></path><path d="M3 4v5h5"></path></svg>
+          </button>
+        </div>
+      </section>
+    </div>
+    <div class="DropdownMenuContent" id="menu" hidden>
+      <div class="menu-section-label">Tool mode</div>
+      <button id="mode-emulator" class="tab-dropdown-item mode-option" data-tool-mode="emulator" data-status="active" type="button">Hyperion Emulator <span class="mode-state">Active</span></button>
+      <button id="mode-solara" class="tab-dropdown-item mode-option" data-tool-mode="solara" type="button">Solara <span class="mode-state">Ready</span></button>
+      <button id="mode-patcher" class="tab-dropdown-item mode-option" data-tool-mode="patcher" type="button" disabled aria-disabled="true" title="Hyperion Patcher is temporarily disabled in this build.">Hyperion Patcher <span class="mode-state">Disabled</span></button>
+      <div class="menu-divider" role="separator"></div>
+      <button id="new" class="tab-dropdown-item">New tab</button>
+      <button id="open" class="tab-dropdown-item">Open file…</button>
+      <button id="save" class="tab-dropdown-item">Save as…</button>
+      <button id="toggle" class="tab-dropdown-item">Toggle output</button>
+    </div>
+  </body>
+</html>

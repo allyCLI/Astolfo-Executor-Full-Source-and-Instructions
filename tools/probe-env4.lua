@@ -1,0 +1,20 @@
+local function out(...)
+    local parts = {}
+    for i = 1, select("#", ...) do parts[#parts + 1] = tostring(select(i, ...)) end
+    print(table.concat(parts, " | "))
+end
+local f = getfenv()
+local f0 = getfenv(0)
+local g = getgenv()
+out("getfenv(print)==f", getfenv(print) == f, "==f0", getfenv(print) == f0, "==g", getfenv(print) == g)
+out("getfenv(loadstring)==f", getfenv(loadstring) == f, "==f0", getfenv(loadstring) == f0)
+out("getfenv(getgenv)==f", getfenv(getgenv) == f, "==f0", getfenv(getgenv) == f0)
+out("getfenv(warn)==f", getfenv(warn) == f, "==f0", getfenv(warn) == f0)
+out("raw G", tostring(rawget(_G, "getfenv")))
+out("raw g", tostring(rawget(g, "getfenv")))
+out("raw f0", tostring(rawget(f0, "getfenv")))
+out("raw f", tostring(rawget(f, "getfenv")))
+out("same G/g", rawget(_G, "getfenv") == rawget(g, "getfenv"))
+out("same G/f0", rawget(_G, "getfenv") == rawget(f0, "getfenv"))
+out("same G/f", rawget(_G, "getfenv") == rawget(f, "getfenv"))
+out("ENV4_DONE")

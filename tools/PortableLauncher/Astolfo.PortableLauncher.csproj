@@ -1,0 +1,19 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RootNamespace>Astolfo.PortableLauncher</RootNamespace>
+    <AssemblyName>Astolfo</AssemblyName>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <Version>2026.12.19.5</Version>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Include="..\..\build\release-staging\Astolfo-PortablePayload.zip"
+                      Link="Astolfo-PortablePayload.zip" />
+  </ItemGroup>
+</Project>
+
+
